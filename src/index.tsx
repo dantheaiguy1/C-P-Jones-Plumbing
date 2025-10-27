@@ -1,13 +1,10 @@
 import { Hono } from 'hono'
-import { renderer } from './renderer'
 import { serveStatic } from 'hono/cloudflare-workers'
 
 const app = new Hono()
 
 // Serve static files from public directory
 app.use('/static/*', serveStatic({ root: './public' }))
-
-app.use(renderer)
 
 // API routes
 app.get('/api/quote', (c) => {
@@ -124,8 +121,7 @@ app.get('/', (c) => {
           
           /* Hero Section */
           .hero {
-            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
-                        url('/static/hero-bathroom.jpg') center/cover no-repeat;
+            position: relative;
             min-height: 600px;
             display: flex;
             align-items: center;
@@ -133,6 +129,32 @@ app.get('/', (c) => {
             text-align: center;
             color: white;
             padding: 2rem;
+            overflow: hidden;
+          }
+          
+          .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+          }
+          
+          .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1;
+          }
+          
+          .hero-content {
+            position: relative;
+            z-index: 2;
           }
           
           .hero h1 {
@@ -407,7 +429,9 @@ app.get('/', (c) => {
       <body>
         {/* Hero Section */}
         <section class="hero">
-          <div>
+          <img src="/static/hero-bathroom.jpg" alt="Luxury bathroom renovation" class="hero-bg" />
+          <div class="hero-overlay"></div>
+          <div class="hero-content">
             <h1>Eastbourne's Most Trusted<br/>Plumbing & Building Specialists</h1>
             <p>18 years serving East Sussex | 10/10 Checkatrade (127 reviews) | From leaky taps to full bathroom refurbishments & home extensions</p>
             <div>
